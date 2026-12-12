@@ -104,7 +104,7 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/dongcheon-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/chimsan-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -112,7 +112,7 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/chimsan-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/dongcheon-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -120,11 +120,11 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/songhyeon-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/sinmae-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/sinmae-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/songhyeon-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -160,15 +160,15 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/yongsan-dong/</loc>
-    <lastmod>2026-12-12</lastmod>
-  </url>
-  <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/yulha-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/bangchon-dong/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/yongsan-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -196,15 +196,11 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/beommul-dong/</loc>
-    <lastmod>2026-12-12</lastmod>
-  </url>
-  <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/sinseo-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/jung-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/beommul-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -212,15 +208,19 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/jung-dong/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/guam-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/nongong-eup/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/seongdang-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/seongdang-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/nongong-eup/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -236,11 +236,11 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/eupnae-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/janggi-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/janggi-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/eupnae-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -268,10 +268,6 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/okpo-eup/</loc>
-    <lastmod>2026-12-12</lastmod>
-  </url>
-  <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/daesin-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
@@ -281,6 +277,10 @@
   </url>
   <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/bongsan-dong/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/okpo-eup/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -304,10 +304,6 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/dongin-dong/</loc>
-    <lastmod>2026-12-12</lastmod>
-  </url>
-  <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/hosan-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
@@ -316,11 +312,15 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/daegok-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/dongin-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/bon-dong/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/daegok-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -336,11 +336,11 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/guku-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/singi-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/singi-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/guku-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -356,11 +356,11 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/sasu-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/yeongyeong-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/yeongyeong-dong/</loc>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/sasu-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -444,15 +444,15 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/daeheung-dong/</loc>
-    <lastmod>2026-12-12</lastmod>
-  </url>
-  <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/gyesan-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/dalseong-dong/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/daeheung-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
@@ -468,10 +468,6 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
-    <loc>https://seosan-info.github.io/daegu/guide/dong/uiheung-myeon/</loc>
-    <lastmod>2026-12-12</lastmod>
-  </url>
-  <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/horim-dong/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
@@ -481,6 +477,10 @@
   </url>
   <url>
     <loc>https://seosan-info.github.io/daegu/guide/dong/suchang-dong/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://seosan-info.github.io/daegu/guide/dong/uiheung-myeon/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
