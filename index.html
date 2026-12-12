@@ -2383,16 +2383,14 @@ function blockItems(key, tier, q){
 function renderPlaces(){
   const q = norm(state.q);
   if (state.pos){ renderNearby(q); return; }
-  const parts = [];
+  const secs = [];
   let shownN = 0;
 
   BLOCKS[state.tier].forEach(key => {
     const items = blockItems(key, state.tier, q);
     if (!items.length) return;
     shownN += items.length;
-    const isKidKey = (key === '1h' || key === '2h' || key === '3h');
-    const fn = isKidKey ? kidCard : placeCard;
-    parts.push(grpHead(key, items) + `<div class="grid">${items.map(fn).join('')}</div>`);
+    secs.push({ key: key, items: items });
   });
 
   const t = TIER_MAP[state.tier];
@@ -2400,11 +2398,38 @@ function renderPlaces(){
   const where = state.tier === 'all' ? '' : `<span class="where">${t.label}${subLabel ? ' · ' + (state.tier === 'kids' ? (KID_BAND_MAP[state.sub] || subLabel) : subLabel) : ''}${(state.tier === 'kids' && state.kt !== 'all') ? ' · <span class="ktlb">' + (KID_TYPE_MAP[state.kt] || '') + '</span>' : ''}</span> `;
   el.count.innerHTML = `${where}<b>${shownN}</b>곳${q ? '이 검색되었습니다' : '을 정리했습니다'}`;
 
-  if (!parts.length){
+  if (!secs.length){
     el.list.innerHTML = `<div class="empty">${svg('none')}<p>조건에 맞는 곳이 없습니다. 다른 검색어나 분류를 골라 보세요.</p></div>`;
     return;
   }
-  el.list.innerHTML = parts.join('');
+  paintSections(el.list, secs);
+}
+
+/* ── 목록 나눠 그리기 — 한 번에 5,000장 넘게 그리면 폰이 버벅여서 90곳씩 나눠 그린다 ── */
+const LIST_CHUNK = 90, LIST_MORE = 180;
+function sectionCard(key){ return (key === '1h' || key === '2h' || key === '3h') ? kidCard : placeCard; }
+function moreButton(left, idx, from){
+  return `<div class="morewrap" style="margin:14px 0 4px;text-align:center"><button type="button" class="loadmore" data-i="${idx}" data-from="${from}" style="border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:11px;padding:11px 18px;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:var(--sh1)">${left}곳 더 보기 ▾</button></div>`;
+}
+function paintSections(box, secs){
+  const html = [];
+  secs.forEach((s, i) => {
+    const fn = sectionCard(s.key);
+    const shown = Math.min(LIST_CHUNK, s.items.length);
+    html.push(grpHead(s.key, s.items) + '<div class="grid">' + s.items.slice(0, shown).map(fn).join('') + '</div>');
+    if (s.items.length > shown) html.push(moreButton(s.items.length - shown, i, shown));
+  });
+  box.innerHTML = html.join('');
+  box.querySelectorAll('.loadmore').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.i, from = +b.dataset.from, s = secs[i], fn = sectionCard(s.key);
+    const to = Math.min(from + LIST_MORE, s.items.length);
+    const tmp = document.createElement('div');
+    tmp.innerHTML = s.items.slice(from, to).map(fn).join('');
+    const grid = b.closest('.morewrap').previousElementSibling;
+    while (tmp.firstChild) grid.appendChild(tmp.firstChild);
+    if (to >= s.items.length) b.parentElement.remove();
+    else { b.dataset.from = to; b.textContent = (s.items.length - to) + '곳 더 보기 ▾'; }
+  }));
 }
 
 function renderEvents(){
@@ -2785,15 +2810,32 @@ function renderNearby(q){
   });
   const t = TIER_MAP[state.tier];
   const subLabel = state.sub === 'all' ? '' : ((t.subs.find(x => x[0] === state.sub) || [])[1] || '');
-  const where = state.tier === 'all' ? '' : `<span class="where">${t.label}${subLabel ? ' · ' + (state.tier === 'kids' ? (KID_BAND_MAP[state.sub] || subLabel) : subLabel) : ''}${(state.tier === 'kids' && state.kt !== 'all') ? ' · <span class="ktlb">' + (KID_TYPE_MAP[state.kt] || '') + '</span>' : ''}</span> `;
+  const where = state.tier === 'all' ? '' : `<span class="where">${t.label}${subLabel ? ' · ' + (state.tier === 'kids' ? (KID_BAND_MAP[state.sub] || subLabel) : subLabel) : ''}</span> `;
   el.count.innerHTML = `${where}<b>${items.length}</b>곳을 가까운 순으로 정리했습니다`;
   if (!items.length){
     el.list.innerHTML = `<div class="empty">${svg('none')}<p>조건에 맞는 곳이 없습니다. 다른 검색어나 분류를 골라 보세요.</p></div>`;
     return;
   }
   const cardOf = o => isKid(o) ? kidCard(o) : placeCard(o);
+  const shown = Math.min(LIST_CHUNK, items.length);
   el.list.innerHTML = `<p class="nearhead">📍 내 위치에서 가까운 순<span class="nc">${items.length}곳</span></p>`
-    + `<div class="grid">${items.map(cardOf).join('')}</div>`;
+    + `<div class="grid">${items.slice(0, shown).map(cardOf).join('')}</div>`
+    + (items.length > shown ? `<div class="morewrap" style="margin:14px 0 4px;text-align:center"><button type="button" class="loadmore" style="border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:11px;padding:11px 18px;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:var(--sh1)">${items.length - shown}곳 더 보기 ▾</button></div>` : '');
+  const b = el.list.querySelector('.loadmore');
+  if (b) b.addEventListener('click', () => {
+    let from = shown;
+    const step = () => {
+      const to = Math.min(from + LIST_MORE, items.length);
+      const grid = el.list.querySelector('.grid');
+      const tmp = document.createElement('div');
+      tmp.innerHTML = items.slice(from, to).map(cardOf).join('');
+      while (tmp.firstChild) grid.appendChild(tmp.firstChild);
+      from = to;
+      if (from >= items.length) b.parentElement.remove();
+      else b.textContent = (items.length - from) + '곳 더 보기 ▾';
+    };
+    step();
+  });
 }
 const geobtn = document.getElementById('geobtn');
 const geomsg = document.getElementById('geomsg');
