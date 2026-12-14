@@ -588,4 +588,10 @@
     <loc>https://seosan-info.github.io/daegu/guide/dong/haseo-dong/</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
+  <url>
+    <loc>https://seosan-info.github.io/daegu/special.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
