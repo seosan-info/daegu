@@ -140,6 +140,48 @@ def dong_slug(name: str) -> str:
     return romaja(name)
 
 
+# ── 구·군별 분할 (Googlebot URL당 HTML 2MB 제한 대응, 2026-12-14)
+SPLIT_LIMIT = 2200          # 항목 수가 이보다 많으면 구·군별 하위 페이지로 나눈다
+SPLIT_SUBPATHS: set = set()  # 상위 페이지에서 링크로만 잇는 하위 목록(사이트맵에는 넣지 않는다)
+
+_RE_GU = re.compile(r"^(.{1,4}?)(구|군)$")
+_GU_SKIP_EXACT = {"대구", "대구광역시", "부산", "부산광역시", "울산", "울산광역시"}  # 시 이름이 ‘구’로 끝나 잘못 잡히는 것을 막는다
+_GU_SKIP_TAIL = ("광역시", "특별시", "특별자치시", "특별자치도", "도", "시")
+
+
+def gu_of(p) -> str:
+    """주소 앞부분에서 구·군 이름을 뽑는다(‘대구 수성구 …’ → 수성구)."""
+    for tok in (p.get("addr") or "").strip().split()[:4]:
+        if tok in _GU_SKIP_EXACT or tok.endswith(_GU_SKIP_TAIL):
+            continue
+        if _RE_GU.match(tok):
+            return tok
+    return ""
+
+
+def gu_slug(name: str) -> str:
+    m = _RE_GU.match(name)
+    if m:
+        return romaja(name[: -len(m.group(2))]) + ("-gu" if m.group(2) == "구" else "-gun")
+    return romaja(name) or "etc"
+
+
+def gu_buckets(items):
+    g = OrderedDict()
+    for it in items:
+        g.setdefault(gu_of(it) or "기타", []).append(it)
+    return g
+
+
+def gu_chips(buckets, prefix: str, current: str = None, label="구·군별로 보기") -> str:
+    li = []
+    for name, arr in sorted(buckets.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        href = prefix + gu_slug(name) + "/"
+        cls = ' class="on"' if name == current else ""
+        li.append(f'<li{cls}><a href="{esc(href)}">{esc(name)} {fmt(len(arr))}</a></li>')
+    return f'<nav class="toc"><b>{esc(label)}</b><ul>{"".join(li)}</ul></nav>'
+
+
 # ────────────────────────────────────────────────────────── DATA 파싱
 def _extract_object(src: str, marker: str = "const DATA"):
     i = src.index(marker)
@@ -673,6 +715,18 @@ def place_li(p: dict, extra_price=None, dong_href=None, dong_name=None) -> str:
     return "\n".join(out)
 
 
+def preview_li(p: dict) -> str:
+    """상위(허브) 페이지에 이름·분류·주소만 짧게 보여 주는 항목."""
+    meta = " · ".join([x for x in (esc(p.get("sub") or ""), esc(p.get("jibun") or "")) if x])
+    out = [f'<li>\n<p class="nm">{esc(p.get("n", ""))}</p>']
+    if meta:
+        out.append(f'<p class="meta">{meta}</p>')
+    if p.get("addr"):
+        out.append(f'<p class="addr">{esc(p["addr"])}</p>')
+    out.append("</li>")
+    return "\n".join(out)
+
+
 def place_li_dong(site, p, prefix="../dong/") -> str:
     """목록 항목 — 지번(동·읍·면)을 그 동네 페이지로 연결해 준다."""
     nm = site.dong_of.get(id(p))
@@ -1003,9 +1057,83 @@ def build_places_page(site: Site, tabs: list, key: str):
             for p in arr:
                 body.append(place_li_dong(site, p))
             body.append("</ul>")
+    if len(items) > SPLIT_LIMIT:
+        return _build_places_split(site, key, items, path, title, desc, h1, lead, itemfn, sections)
     ld = itemlist_ld(h1, site.base + path, items, itemfn)
     main = "\n".join(body)
-    return path, title, desc, h1, lead, main, ld
+    return [(path, title, desc, h1, lead, main, ld)]
+
+
+def _build_places_split(site, key, items, path, title, desc, h1, lead, itemfn, sections):
+    """목록이 커서 HTML 2MB 를 넘는 목록 페이지를 구·군별 하위 페이지로 나눈다.
+    상위 페이지는 구·군 링크와 건수·미리보기만 두고, 각 구·군 페이지가 그 지역 전체 목록을 담는다."""
+    buckets = gu_buckets(items)
+    kind_kr = {"hospital": "병의원·약국", "mart": "마트·편의점", "sports": "운동·체육 시설"}[key]
+    pages = []
+    body = [dong_chips(site, items, "../dong/")]
+    body.append(gu_chips(buckets, ""))
+    body.append(f'<p class="note">{esc(site.label)} {esc(kind_kr)} {fmt(len(items))}곳을 구·군별로 나눠 정리했습니다. '
+                f'구·군 이름을 누르면 그 지역 전체 목록에서 이름·주소·전화·운영시간을 볼 수 있습니다.</p>')
+    for gu, arr in sorted(buckets.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        slug = gu_slug(gu)
+        body.append(f'<h2>{esc(gu)} <span class="n">{fmt(len(arr))}곳</span></h2>')
+        body.append('<ul class="list">')
+        for p in sorted(arr, key=lambda x: x.get("n") or "")[:10]:
+            body.append(preview_li(p))
+        body.append("</ul>")
+        body.append(f'<p class="links"><a href="{esc(slug)}/">{esc(gu)} {esc(kind_kr)} 전체 {fmt(len(arr))}곳 보기 →</a></p>')
+    ld_main = [
+        breadcrumb_ld(site, [(f"{site.label} 생활정보", site.base), ("생활정보 가이드", site.base + "guide/"), (h1, site.base + path)]),
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": h1,
+            "url": site.base + path,
+            "hasPart": [
+                {"@type": "WebPage", "name": f"{site.label} {g} {kind_kr}", "url": site.base + path + gu_slug(g) + "/"}
+                for g in buckets
+            ],
+        },
+    ]
+    pages.append((path, title, desc, h1, lead, "\n".join(body), ld_main))
+
+    for gu, arr in sorted(buckets.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+        sp = path + gu_slug(gu) + "/"
+        SPLIT_SUBPATHS.add(sp)
+        if key == "hospital":
+            cl = [p for p in arr if p.get("g") == "clinic"]
+            ph = [p for p in arr if p.get("g") == "pharm"]
+            secs = []
+            if cl:
+                secs.append(("병원·의원", len(cl), by_sub(cl)))
+            if ph:
+                secs.append(("약국", len(ph), by_sub(ph)))
+        else:
+            secs = [(kind_kr, len(arr), by_g(arr))]
+        sub_body = [gu_chips(buckets, "../", gu)]
+        for sec_name, cnt, groups in secs:
+            sub_body.append(f'<h2>{esc(sec_name)} <span class="n">{fmt(cnt)}곳</span></h2>')
+            only = list(groups.items())
+            skip_h3 = len(only) == 1 and only[0][0] == sec_name
+            for gname, arr2 in only:
+                if not skip_h3:
+                    sub_body.append(f'<h3>{esc(gname)} <span class="n">{fmt(len(arr2))}곳</span></h3>')
+                sub_body.append('<ul class="list">')
+                for p in arr2:
+                    sub_body.append(place_li_dong(site, p, "../../dong/"))
+                sub_body.append("</ul>")
+        stitle = f"{site.label} {gu} {kind_kr} ({fmt(len(arr))}곳) | {site.label} 생활정보"
+        sdesc = (f"{site.label} {gu}의 {kind_kr} {fmt(len(arr))}곳 이름·주소·전화·운영시간을 정리했습니다. "
+                 f"방문 전에 전화로 확인하세요.")
+        sh1 = f"{site.label} {gu} {kind_kr} ({fmt(len(arr))}곳)"
+        slead = f"{site.label} {gu}에서 찾을 수 있는 {kind_kr} {fmt(len(arr))}곳입니다. 주소·전화·운영시간을 함께 적었습니다."
+        sld = [
+            breadcrumb_ld(site, [(f"{site.label} 생활정보", site.base), ("생활정보 가이드", site.base + "guide/"),
+                                 (h1, site.base + path), (sh1, site.base + sp)]),
+            itemlist_ld(sh1, site.base + sp, arr[:120], itemfn),   # 페이지 무게를 줄이려 구조화 데이터는 앞 120곳만
+        ]
+        pages.append((sp, stitle, sdesc, sh1, slead, "\n".join(sub_body), sld))
+    return pages
 
 
 def build_kids_page(site: Site, tabs: list):
@@ -2019,11 +2147,11 @@ def main():
     built = []
     built.append(build_guide_home(site, tabs))
     if site.tabs["hospital"]:
-        built.append(build_places_page(site, tabs, "hospital"))
+        built.extend(build_places_page(site, tabs, "hospital"))
     if site.tabs["mart"]:
-        built.append(build_places_page(site, tabs, "mart"))
+        built.extend(build_places_page(site, tabs, "mart"))
     if site.tabs["sports"]:
-        built.append(build_places_page(site, tabs, "sports"))
+        built.extend(build_places_page(site, tabs, "sports"))
     if site.tabs["kids"]:
         built.append(build_kids_page(site, tabs))
     if site.tabs["trip"]:
@@ -2060,7 +2188,7 @@ def main():
         paths.append(path)
         show = path if not path.startswith("guide/dong/") or path == "guide/dong/" else None
         print(f"[write] {path:<16} {title}" if show else f"[write] {path:<16} (동·읍·면)")
-    update_sitemap(repo, site.base, paths, site.updated, dry=args.dry_run)
+    update_sitemap(repo, site.base, [p for p in paths if p not in SPLIT_SUBPATHS], site.updated, dry=args.dry_run)
     # 더 이상 만들지 않는 동·읍·면 페이지 정리(수록이 줄어 기준에 못 미치게 된 경우)
     dong_dir = repo / "guide" / "dong"
     if dong_dir.is_dir() and not args.dry_run:
