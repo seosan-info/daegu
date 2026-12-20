@@ -9,10 +9,10 @@ https://seosan-info.github.io/daegu/
 |---|---|---|
 | 중구 | seosan-info/daegu-junggu | 운영 중 |
 | 동구 | seosan-info/daegu-donggu | 운영 중 |
-| 서구 | seosan-info/daegu-seogu | 준비중 |
-| 남구 | seosan-info/daegu-namgu | 준비중 |
-| 북구 | seosan-info/daegu-bukgu | 준비중 |
-| 수성구 | seosan-info/daegu-suseong | 준비중 |
+| 서구 | seosan-info/daegu-seogu | 운영 중 (2026-12-20) |
+| 남구 | seosan-info/daegu-namgu | 운영 중 (2026-12-20) |
+| 북구 | seosan-info/daegu-bukgu | 운영 중 (2026-12-20) |
+| 수성구 | seosan-info/daegu-suseong | 운영 중 (2026-12-20) |
 | 달서구 | seosan-info/daegu-dalseo | 준비중 |
 | 달성군 | seosan-info/daegu-dalseong | 준비중 |
 
