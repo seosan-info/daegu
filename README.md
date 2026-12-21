@@ -13,8 +13,8 @@ https://seosan-info.github.io/daegu/
 | 남구 | seosan-info/daegu-namgu | 운영 중 (2026-12-20) |
 | 북구 | seosan-info/daegu-bukgu | 운영 중 (2026-12-20) |
 | 수성구 | seosan-info/daegu-suseong | 운영 중 (2026-12-20) |
-| 달서구 | seosan-info/daegu-dalseo | 준비중 |
-| 달성군 | seosan-info/daegu-dalseong | 준비중 |
+| 달서구 | seosan-info/daegu-dalseo | 운영 중 (2026-12-21) |
+| 달성군 | seosan-info/daegu-dalseong | 운영 중 (2026-12-21) |
 
 ## 구성
 - `index.html` — 허브(지역 카드 8곳, 상단 `🔥 오늘의 실시간 쿠팡 핫딜` 띠배너, 하단 8개 권역 이동)
