@@ -180,6 +180,14 @@ def _bus_counts(site):
     return n, m
 
 
+def josa_eul(word: str) -> str:
+    """받침 유무로 '을'/'를'을 고른다(가이드 나들이 리드 문장용, 2026-12-30)."""
+    s = (word or "").strip()
+    if not s or not ("가" <= s[-1] <= "힣"):
+        return "을"
+    return "을" if (ord(s[-1]) - 0xAC00) % 28 else "를"
+
+
 def ctr_meta(site, path: str, title: str, desc: str, lead: str):
     """guide/bus·kids·trip 의 제목·설명을 실제 수치 기반 고CTR 문구로 바꾼다(그 외 페이지는 그대로)."""
     slot = _ctr_slot(path)
@@ -223,8 +231,13 @@ def ctr_meta(site, path: str, title: str, desc: str, lead: str):
         dbits.append(f"1시간 이내 {fmt(st['h1'])}곳")
         d = (f"{REGION_SHORT} 겨울철 아이랑 가기 좋은 실내 나들이·체험·박물관 {fmt(st['n'])}곳("
              + "·".join(dbits) + "). 운영시간·휴무일·요금을 한눈에 확인하세요.")
-        lead += (f" 이 중 실내 시설 {fmt(st['indoor'])}곳, 입장료가 무료로 표기된 곳 "
-                 f"{fmt(st['free'])}곳입니다.")
+        lead_bits = []
+        if st["indoor"]:
+            lead_bits.append(f"실내 시설 {fmt(st['indoor'])}곳")
+        if st["free"]:
+            lead_bits.append(f"입장료가 무료로 표기된 곳 {fmt(st['free'])}곳")
+        if lead_bits:
+            lead += " 이 중 " + ", ".join(lead_bits) + "입니다."
     elif slot == "kids":
         items = site.park_all
         n_kids = _cnt(items, lambda p: p.get("g") == "park_kids")
