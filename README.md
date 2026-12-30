@@ -1,6 +1,6 @@
 # daegu — 대구 통합생활정보 허브
 
-https://seosan-info.github.io/daegu/
+https://today-local.com/daegu/
 
 대구 8개 구·군 생활정보로 들어가는 통합 허브입니다. 2026-12-14에 기존 대구광역시 단일 사이트에서 허브로 전환했습니다.
 
