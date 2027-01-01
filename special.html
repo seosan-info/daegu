@@ -244,9 +244,9 @@ footer a{color:var(--green-d);font-weight:700;text-decoration:none}
     <div class="sec-h"><span class="sec-n">2</span><h2>연휴에 챙길 것</h2></div>
     <p class="sec-lead">크리스마스·연말연시에는 문 여는 시간이 평일과 다릅니다. 아래를 먼저 확인하면 헛걸음이 줄어듭니다.</p>
     <ul class="cards">
-      <li class="card"><div class="c-top"><h4>🎄 12/25(금) 크리스마스</h4></div><p class="c-meta">대부분의 공공 박물관·미술관은 월 휴무라 정상 운영</p><p class="c-hours"><b>🕘</b> 지자체 시설은 공지 확인</p></li>
-      <li class="card"><div class="c-top"><h4>💊 12/25 · 1/1 약국</h4></div><p class="c-meta">단축 영업이 많음</p><p class="c-hours"><b>🕘</b> 출발 전 전화 확인</p></li>
-      <li class="card"><div class="c-top"><h4>🎆 12/31 송년</h4></div><p class="c-meta">해맞이·카운트다운 행사는 당일 교통 통제 가능</p><p class="c-hours"><b>🕘</b> 대중교통 막차 시간 확인</p></li>
+      <li class="card"><div class="c-top"><h4>🏛 공휴일 박물관·미술관</h4></div><p class="c-meta">공휴일 당일 운영 여부는 시설마다 다름</p><p class="c-hours"><b>🕘</b> 지자체 시설은 공지 확인</p></li>
+      <li class="card"><div class="c-top"><h4>💊 공휴일 약국</h4></div><p class="c-meta">단축 영업이 많음</p><p class="c-hours"><b>🕘</b> 출발 전 전화 확인</p></li>
+      <li class="card"><div class="c-top"><h4>🎆 연휴 행사·교통</h4></div><p class="c-meta">연휴 행사는 당일 교통 통제 가능</p><p class="c-hours"><b>🕘</b> 대중교통 막차 시간 확인</p></li>
       <li class="card"><div class="c-top"><h4>🚗 연휴 이동</h4></div><p class="c-meta">귀성·귀경 시간대 정체</p><p class="c-hours"><b>🕘</b> 각 지역 생활정보의 버스 탭 참고</p></li>
     </ul>
   </section>
@@ -281,7 +281,7 @@ footer a{color:var(--green-d);font-weight:700;text-decoration:none}
   window.addEventListener('scroll', upd, { passive: true });
   window.addEventListener('resize', upd);
   upd();
-  var SHARE_TEXT = "🎄 대구 통합 크리스마스·연휴 특집 — 2곳\n· 지역별 실내 나들이 · 연말 공연 · 휴일 문 여는 병원·약국\n👉 https://today-local.com/daegu/special.html";
+  var SHARE_TEXT = "대구 통합 연휴 특집 — 2곳\n· 지역별 실내 나들이 · 연휴 공연 · 휴일 문 여는 병원·약국\n👉 https://today-local.com/daegu/special.html";
   var toastEl = document.getElementById('toast'), toastT = null;
   function toast(msg){
     toastEl.textContent = msg; toastEl.classList.add('on');
@@ -352,7 +352,9 @@ footer a{color:var(--green-d);font-weight:700;text-decoration:none}
       .replace(/12\.19~1\.5/g, h[4])
       .replace(/12월\s*19일\s*~\s*1월\s*5일/g, h[5])
       .replace(/12월\s*27일\s*~\s*1월\s*5일/g, h[5])
-      .replace(/연말 공연·축제/g, h[3] + ' 공연·축제');
+      .replace(/연말\s*특집/g, h[3] + ' 특집')
+      .replace(/연말 공연·축제/g, h[3] + ' 공연·축제')
+      .replace(/연말\s*공연/g, h[3] + ' 공연');
   }
   function walk(el){
     if (!el) return;
@@ -365,7 +367,7 @@ footer a{color:var(--green-d);font-weight:700;text-decoration:none}
       if (r !== v) nodes[i].nodeValue = r;
     }
   }
-  var SEL = 'h1,.lead,.tag,.tb-t,.tb-chip,.hero-kicker,.kick,header.hero,header.se-hero,.se-hero,.hero,header.top .site,.fine,.topbar';
+  var SEL = 'h1,.lead,.tag,.tb-t,.tb-chip,.hero-kicker,.kick,header.hero,header.se-hero,.se-hero,.hero,header.top .site,.fine,.topbar,.sec-h,.sec-lead,.c-meta,footer';
   var els = document.querySelectorAll(SEL);
   for (var i = 0; i < els.length; i++) walk(els[i]);
   var panels = document.querySelectorAll('.hx-panel');
